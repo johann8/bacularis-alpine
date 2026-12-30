@@ -48,7 +48,7 @@ MOUNT_OPTIONS="-o nouuid"                                 # Mount option for xfs
 # CUSTOM - script
 SCRIPT_NAME="script_before_after.sh"
 BASENAME=${SCRIPT_NAME}
-SCRIPT_VERSION="0.2.5"
+SCRIPT_VERSION="0.2.6"
 TIMESTAMP="$(date +%Y%m%d-%Hh%Mm)"
 _DATUM="$(date '+%Y-%m-%d %Hh:%Mm:%Ss')"
 SCRIPT_START_TIME=$SECONDS                                # Script start time
@@ -223,6 +223,7 @@ echo -e "${SEPARATOR}" | tee /proc/1/fd/1 -a ${FILE_LAST_LOG}
 # check if $1 is empty
 if [[ -z $1 ]]; then 
    echo -e "Error: You have not passed a parameter to Script." | tee /proc/1/fd/1 -a ${FILE_LAST_LOG}
+   echo -e "You need to pass a parameter to Script: \"before\" or \"after\"" | tee /proc/1/fd/1 -a ${FILE_LAST_LOG}
    exit 1
 else
    echo -e "Info: You have passed the parameter \"$1\" to Script." | tee /proc/1/fd/1 -a ${FILE_LAST_LOG}
@@ -258,8 +259,9 @@ if [ "${1}" == "BEFORE" ] || [ "${1}" == "before" ] || [ "${1}" == "Before" ]; t
    TOTAL_CONTAINERS=$(echo "$CONTAINERS" | wc -w)
    CONTAINER_COUNTER=0
    echo -e "....................................................." | tee /proc/1/fd/1 -a ${FILE_LAST_LOG}
-   stop_monit_service
-   stop_docker_container
+   
+   # Test: stop_monit_service
+   # Test: stop_docker_container
 
    # if a LVM partition for docker container exists, then a snapshot will be created and only then does Bacula the backup
    if [[ ${LVM_PARTITION_DOCKER} == "yes" ]]; then
